@@ -1,0 +1,181 @@
+{
+	"scopeName": "source.cx",
+	"patterns": [
+		{
+			"include": "#comments"
+		},
+		{
+			"include": "#strings"
+		},
+		{
+			"include": "#imports"
+		},
+		{
+			"include": "#keywords"
+		},
+		{
+			"include": "#types"
+		},
+		{
+			"include": "#functions"
+		},
+		{
+			"include": "#constants"
+		},
+		{
+			"include": "#operators"
+		},
+		{
+			"include": "#numbers"
+		},
+		{
+			"include": "#attributes"
+		}
+	],
+	"repository": {
+		"imports": {
+			"patterns": [
+				{
+					"name": "meta.import.cx",
+					"match": "@import:[a-zA-Z_/]+"
+				}
+			]
+		},
+		"typeDefs": {
+			"patterns": [
+				{
+					"name": "storage.type.user.cx",
+					"match": "\\btype\\s+\\w+\\s+struct\\b"
+				}
+			]
+		},
+		"comments": {
+			"patterns": [
+				{
+					"name": "comment.line.double-slash.cx",
+					"match": "//.*$"
+				},
+				{
+					"begin": "/\\*",
+					"end": "\\*/",
+					"name": "comment.block.cx"
+				}
+			]
+		},
+
+		"strings": {
+			"patterns": [
+				{
+					"name": "string.quoted.double.cx",
+					"begin": "\"",
+					"end": "\"",
+					"patterns": [
+						{
+							"name": "constant.character.escape.cx",
+							"match": "\\\\."
+						}
+					]
+				}
+			]
+		},
+
+		"keywords": {
+			"patterns": [
+				{
+					"name": "keyword.control.cx",
+					"match": "\\b(if|else|for|while|match|return|break|continue)\\b"
+				},
+				{
+					"name": "keyword.declaration.cx",
+					"match": "\\b(set|const|func|self)\\b"
+				},
+				{
+					"name": "keyword.operator.memory.cx",
+					"match": "\\b(alloc|free)\\b"
+				}
+			]
+		},
+
+		"types": {
+			"patterns": [
+				{
+					"name": "storage.type.cx",
+					"match": "\\b(int|uint|flt|str|bool|void|obj|arr|enum)\\b"
+				},
+				{
+					"name": "storage.type.pointer.cx",
+					"match": "\\b\\w+\\s*\\*"
+				}
+			]
+		},
+
+		"functions": {
+			"patterns": [
+				{
+					"name": "support.function.builtin.cx",
+					"match": "\\b(print|println|input|len|append|push|pop)\\b"
+				}
+			]
+		},
+
+		"constants": {
+			"patterns": [
+				{
+					"name": "constant.language.cx",
+					"match": "\\b(true|false|null|nil|self)\\b"
+				}
+			]
+		},
+
+		"operators": {
+			"patterns": [
+				{
+					"name": "keyword.operator.arithmetic.cx",
+					"match": "\\+|\\-|\\*|\\/|%|\\^"
+				},
+				{
+					"name": "keyword.operator.comparison.cx",
+					"match": "==|!==|<=|>=|<|>"
+				},
+				{
+					"name": "keyword.operator.logical.cx",
+					"match": "&&|\\|\\||!"
+				},
+				{
+					"name": "keyword.operator.assignment.cx",
+					"match": "=|\\+=|\\-=|\\*=|\\/="
+				},
+				{
+					"name": "keyword.operator.address.cx",
+					"match": "&|->|\\."
+				}
+			]
+		},
+
+		"numbers": {
+			"patterns": [
+				{
+					"name": "constant.numeric.integer.cx",
+					"match": "\\b[0-9]+\\b"
+				},
+				{
+					"name": "constant.numeric.float.cx",
+					"match": "\\b[0-9]+\\.[0-9]+\\b"
+				},
+				{
+					"name": "constant.numeric.hex.cx",
+					"match": "\\b0x[0-9a-fA-F]+\\b"
+				}
+			]
+		},
+
+		"attributes": {
+			"patterns": [
+				{
+					"name": "entity.other.attribute-name.cx",
+					"match": "@[a-zA-Z_][a-zA-Z0-9_]*"
+				}
+			]
+		}
+	}
+}

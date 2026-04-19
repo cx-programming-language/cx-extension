@@ -1,0 +1,95 @@
+{
+    "Main Function": {
+        "prefix": "main",
+        "body": [
+            "@import:std/io/print();",
+            "",
+            "func main() -> int {",
+            "\t$1",
+            "\treturn 0;",
+            "}"
+        ],
+        "description": "Create Main func"
+    },
+    "Function Declaration": {
+        "prefix": "func",
+        "body": [
+            "func ${1:name}(${2:args}) -> ${3:int} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Create a function"
+    },
+    "If Statement": {
+        "prefix": "if",
+        "body": [
+            "if ${1:condition} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Create an if block"
+    },
+    "If-Else Statement": {
+        "prefix": "ife",
+        "body": [
+            "if ${1:condition} {",
+            "\t$2",
+            "} else {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Create an if-else block"
+    },
+    "For Loop": {
+        "prefix": "for",
+        "body": [
+            "for ${1:i} := 0; ${1:i} < ${2:len}; ${1:i}++ {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Create a for loop"
+    },
+    "While Loop": {
+        "prefix": "while",
+        "body": [
+            "while ${1:condition} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Create a while loop"
+    },
+    "Match Statement": {
+        "prefix": "match",
+        "body": [
+            "match ${1:expr} {",
+            "\t${2:case} => {",
+            "\t\t$0",
+            "\t}",
+            "}"
+        ],
+        "description": "Create a match expression"
+    },
+    "Variable Declaration": {
+        "prefix": "set",
+        "body": [
+            "set ${1:name} = ${2:value};"
+        ],
+        "description": "Declare a variable"
+    },
+    "Constant Declaration": {
+        "prefix": "const",
+        "body": [
+            "const ${1:name} = ${2:value};"
+        ],
+        "description": "Declare a constant"
+    },
+    "Struct Definition": {
+        "prefix": "struct",
+        "body": [
+            "type ${1:Name} struct {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Define a struct"
+    }
+}
